@@ -169,10 +169,13 @@ require __DIR__ . '/includes/header.php';
     <?php if ($d['fotos']): ?>
     <div class="fin-sec" style="margin-top:.7rem">
       <div class="fin-sec-tit">📷 Fotos do evento</div>
-      <div class="fin-fotos">
+      <div class="fin-fotos" data-gf-grupo>
         <?php foreach ($d['fotos'] as $f): ?>
-          <a href="<?= e($f['arquivo']) ?>" target="_blank"><img src="<?= e($f['arquivo']) ?>" alt="Foto do evento"></a>
+          <a href="<?= e($f['arquivo']) ?>" data-gf-src="<?= e($f['arquivo']) ?>" aria-label="Ampliar foto do evento"><img src="<?= e($f['arquivo']) ?>" alt="Foto do evento"></a>
         <?php endforeach; ?>
+        <?php if (count($d['fotos']) > 1): ?>
+          <p class="muted" style="flex-basis:100%;margin:.15rem 0 0;font-size:.8rem">Toque numa foto para ampliar e use ‹ › para trocar.</p>
+        <?php endif; ?>
       </div>
     </div>
     <?php endif; ?>
@@ -208,7 +211,10 @@ require __DIR__ . '/includes/header.php';
   border-radius:8px;padding:.5rem .7rem;font-size:.83rem;color:#555}
 .fin-carros{display:flex;gap:1rem;flex-wrap:wrap;font-size:.86rem;color:#444}
 .fin-fotos{display:flex;gap:.6rem;flex-wrap:wrap}
-.fin-fotos img{width:90px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--borda)}
+.fin-fotos img{width:96px;height:96px;object-fit:contain;border-radius:8px;
+  border:1px solid var(--borda);background:#f4f0ec;display:block}
+@media(max-width:640px){.fin-fotos img{width:110px;height:110px}}
 </style>
 
+<?php require __DIR__ . '/includes/galeria_fotos.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

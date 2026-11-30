@@ -44,11 +44,12 @@ Níveis da equipe exibidos como **A1 (líder), A2 (pleno), A3 (júnior)**.
   confirmar (7 dias antes) e alerta os admins sobre não confirmados a 48h do evento
   (com deduplicação via `avisos_enviados`).
 - **Check-in** (`checkin.php`): registro de chegada a partir de 30 min antes do horário,
-  com upload de até **3 fotos** do evento.
+  com upload de até **3 fotos** do evento e visualização em tela cheia, sem cortes, com
+  navegação entre as fotos do mesmo evento.
 - **Encerramento com checklist**: no fim do evento, o responsável responde o checklist de
   encerramento (itens gerenciáveis em `checklist_itens.php`) e finaliza o evento.
-- **Eventos finalizados** (`eventos_finalizados.php`: consulta de check-ins, checklists,
-  fotos e dados dos eventos encerrados.
+- **Eventos finalizados** (`eventos_finalizados.php`): consulta de check-ins, checklists,
+  fotos (com o mesmo visualizador em tela cheia) e dados dos eventos encerrados.
 
 ### Carros por evento
 - **Contagem de carros** (`carros_evento.php`) por evento em **4 categorias**:

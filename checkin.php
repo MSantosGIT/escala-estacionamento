@@ -335,10 +335,10 @@ require __DIR__ . '/includes/header.php';
 
   <h3 class="ck-sub">Fotos do evento <span class="muted" style="font-weight:400">(<?= count($d['fotos']) ?>/3)</span></h3>
   <?php if ($d['fotos']): ?>
-  <div class="ck-fotos">
+  <div class="ck-fotos" data-gf-grupo>
     <?php foreach ($d['fotos'] as $f): ?>
       <div class="ck-foto">
-        <a href="<?= e($f['arquivo']) ?>" target="_blank"><img src="<?= e($f['arquivo']) ?>" alt="Foto do evento"></a>
+        <a href="<?= e($f['arquivo']) ?>" data-gf-src="<?= e($f['arquivo']) ?>" class="ck-foto-link" aria-label="Ampliar foto do evento"><img src="<?= e($f['arquivo']) ?>" alt="Foto do evento"></a>
         <?php if ($ehAdm || $souPrincipal): ?>
         <form method="post" onsubmit="return confirm('Excluir esta foto?')">
           <input type="hidden" name="csrf" value="<?= tokenCSRF() ?>">
@@ -351,6 +351,9 @@ require __DIR__ . '/includes/header.php';
       </div>
     <?php endforeach; ?>
   </div>
+  <?php if (count($d['fotos']) > 1): ?>
+    <p class="muted" style="margin:.35rem 0 0;font-size:.82rem">Toque numa foto para ampliar e use ‹ › para trocar.</p>
+  <?php endif; ?>
   <?php else: ?>
     <p class="muted" style="margin:.3rem 0">Nenhuma foto ainda.</p>
   <?php endif; ?>
@@ -445,8 +448,9 @@ require __DIR__ . '/includes/header.php';
 .nivel-lider{color:#9a4f12}.nivel-pleno{color:#1f6b86}.nivel-junior{color:#2f7d49}
 .ck-fotos{display:flex;gap:.7rem;flex-wrap:wrap}
 .ck-foto{position:relative;width:110px;height:110px;border-radius:10px;overflow:hidden;
-  border:1px solid var(--borda)}
-.ck-foto img{width:100%;height:100%;object-fit:cover;display:block}
+  border:1px solid var(--borda);background:#f4f0ec}
+.ck-foto-link{display:block;width:100%;height:100%}
+.ck-foto img{width:100%;height:100%;object-fit:contain;display:block}
 .ck-foto-x{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;
   border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:.8rem;line-height:1}
 
@@ -470,4 +474,5 @@ require __DIR__ . '/includes/header.php';
 .enc-item input{width:19px;height:19px;flex:0 0 auto;margin-top:.05rem}
 </style>
 
+<?php require __DIR__ . '/includes/galeria_fotos.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>
