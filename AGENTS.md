@@ -34,6 +34,27 @@ alertas e relatório anual.
   Backup: `/etc/php/8.4/apache2/php.ini.bak-20261011`. Após alterar, `systemctl reload apache2`.
   Local (XAMPP) usa 512M e não reproduz o problema.
 
+## Migração de domínio (26/12/2026)
+
+- `apoioexterno.mooo.com` (FreeDNS/afraid.org) passou a retornar `NXDOMAIN` em
+  24/12/2026 e **não é mais usado**. Foi substituído por **`apoioescala.com.br`**
+  (Registro.br), mantendo o caminho **`/escala`**:
+  `https://apoioescala.com.br/escala` (login em `/escala/login.php`).
+- DNS: registro **A** da raiz (`@`) → `45.164.243.235` no Modo Básico do
+  Registro.br (*Configurar endereçamento → Endereço do site*, somente o IPv4, sem
+  `http://`, que criaria redirecionamento 302 e quebraria o HTTPS). `www` **não**
+  tem registro DNS nem cobertura no certificado por decisão do usuário — usar
+  sempre a raiz.
+- Apache (`/etc/apache2/sites-enabled/instituto.conf` e `instituto-le-ssl.conf`):
+  `ServerAlias apoioescala.com.br www.apoioescala.com.br`, redirecionamento 301
+  HTTP → HTTPS e certificado Let's Encrypt em
+  `/etc/letsencrypt/live/apoioescala.com.br/` (renovação automática via certbot).
+  **Atenção:** `camfish.com.br` é o vhost padrão nas portas 80/443; qualquer novo
+  domínio precisa de `ServerAlias`/vhost explícito para não abrir o site do camfish.
+- Validado em 26/12/2026: HTTPS 200 / Versão 2.1.0, cadeia TLS válida, 301 para
+  HTTPS e demais domínios da VPS intactos. Histórico detalhado, comandos e backups
+  em `CONTEXTO_LOCAL.md` (gitignored).
+
 ## Controle de versão
 
 - A versão da aplicação fica no arquivo `VERSION` (raiz do projeto, texto simples,
