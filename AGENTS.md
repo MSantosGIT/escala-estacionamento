@@ -23,7 +23,10 @@ alertas e relatório anual.
 - **Local (dev):** `C:\xampp\htdocs\escala_estacionamento` — XAMPP (Apache + MariaDB 10.4 + PHP).
   Banco `escala_estacionamento` (root sem senha). URL: `http://localhost/escala_estacionamento`.
 - **Produção:** VPS `45.164.243.235` — Debian 13, Apache, PHP 8.4, MariaDB 11.8.
-  Site: `/var/www/instituto/public_html/escala` → `https://apoioexterno.mooo.com/escala`.
+  Site: `/var/www/instituto/public_html/escala` → `https://apoioescala.com.br/escala`
+  (DNS A `@` → `45.164.243.235` no Registro.br; vhost `instituto.conf` /
+  `instituto-le-ssl.conf`; certificado Let's Encrypt em
+  `/etc/letsencrypt/live/apoioescala.com.br/`; renovação automática via certbot).
   Banco `escala_estacionamento` (usuário próprio; senha no `config/db.php` do servidor).
 - **PHP de produção (limites de upload):** `/etc/php/8.4/apache2/php.ini`.
   Em 11/10/2026 subiram de `upload_max_filesize` 2M→**10M** e `post_max_size` 8M→**20M**
